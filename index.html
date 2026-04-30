@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM Replica Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Notebook Ultra</div>
+    <input id="globalSearch" type="search" placeholder="Search notebooks, sources, notes..." />
+    <button id="newNotebookBtn">New Notebook</button>
+  </header>
+
+  <main>
+    <section class="dashboard" id="dashboard">
+      <div class="dashboard-head">
+        <h1>My Notebooks</h1>
+        <div class="filters">
+          <select id="sortBy">
+            <option value="modified_desc">Last modified (desc)</option>
+            <option value="title_asc">Alphabetical (A–Z)</option>
+            <option value="sources_desc">Most sources</option>
+          </select>
+          <button id="viewToggle">List View</button>
+        </div>
+      </div>
+      <div id="usageMeter" class="usage-meter"></div>
+      <div id="notebookList" class="notebook-grid"></div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <div class="workspace-header">
+        <button id="backBtn">← Back to Dashboard</button>
+        <h2 id="activeNotebookTitle">Notebook</h2>
+      </div>
+      <div class="panels">
+        <aside class="panel" id="sourcesPanel"><h3>Sources</h3><ul id="sourcesList"></ul></aside>
+        <section class="panel center" id="chatPanel">
+          <h3>Chat</h3>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm">
+            <input id="chatInput" placeholder="Ask a question about this notebook..." />
+            <button>Send</button>
+          </form>
+        </section>
+        <aside class="panel" id="studioPanel"><h3>Studio</h3><p>Notes, audio/video overviews, and exports would appear here.</p></aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="newNotebookModal">
+    <form method="dialog" id="newNotebookForm">
+      <h3>Create Notebook</h3>
+      <label>Title <input id="notebookTitleInput" maxlength="150" required /></label>
+      <label>Goal
+        <select id="goalInput">
+          <option>Exam Prep</option>
+          <option>Research Project</option>
+          <option>Work / Professional</option>
+          <option>Content Creation</option>
+          <option>Personal Knowledge</option>
+        </select>
+      </label>
+      <label>Sources (comma separated)
+        <textarea id="sourcesInput" rows="4" placeholder="URL or file names"></textarea>
+      </label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="createBtn" value="default">Create</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
